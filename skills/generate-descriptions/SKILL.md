@@ -45,6 +45,11 @@ DerivaML entities are part of the provenance graph; once created they are refere
 - **What does it contain** (composition, key characteristics, parameters)?
 - **Where's the design?** — if the entity has a design doc, link it (see below).
 
+A **source dataset** (collected data, not a selection from another dataset) gets
+more than this: a short dataset card covering intended use, collection, labels,
+known limitations and terms. Derived datasets get one line that names their
+source. Both forms are in `references/templates.md` → Datasets.
+
 ## Link the design doc when one exists
 
 DerivaML entities are designed before they're built — `/deriva-ml:design-experiment`

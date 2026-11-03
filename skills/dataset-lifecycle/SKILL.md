@@ -113,9 +113,12 @@ trivial cases (an empty dataset, two or three known RIDs).
 | Smaller stratified variant | `subsample` — `references/workflow.md` → "Subsampling Datasets" |
 | Trivial case | MCP tools — `references/workflow.md` → "Quick-edit MCP path" |
 
-Every dataset needs a description of its composition, purpose, and key
-characteristics ("500 CIFAR-10 images, 50 per class, for rapid iteration" — not
-"Training data"); for splits, say the strategy and why. Templates:
+Every dataset needs a description. A source dataset (collected data, not a
+selection from another dataset) gets a short card: intended use, collection,
+labels, known limitations and terms, with no counts the catalog already holds.
+A split, subsample or curated subset gets one line on its purpose, strategy and
+why ("500 CIFAR-10 images, 50 per class, for rapid iteration", not "Training
+data"), naming its source instead of copying the card. Templates:
 `/deriva-ml:generate-descriptions`.
 
 ## Phase 5: Validate

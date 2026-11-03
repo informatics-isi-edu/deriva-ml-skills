@@ -89,10 +89,32 @@ Notes on the columns:
 - **Description** is the human-readable `description` the dataset row gets at
   creation — write it here so the build uses it verbatim (no empty/placeholder
   descriptions). See `/deriva-ml:generate-descriptions` for the quality bar.
+  For a source dataset, put the card's one-sentence summary here and the rest
+  in *Dataset card* below.
 - **Members** is the substantive part: for each dataset say *what* its members are
   (which element type(s), the count or count-rule, the inclusion/exclusion filter
   that defines the set) and, for a split/subsample, how membership partitions
   relative to the parent and sibling datasets (disjoint? stratified on what?).
+
+## Dataset card
+
+*(Fill this ONLY when the design produces a source dataset: one holding collected
+data, not a split, subsample or curated subset of another dataset. Derived
+datasets point to their source's card instead.)*
+
+Draft the card sections the source dataset's description will carry, so the
+build uses them verbatim. The card's template, rules and a worked example are
+owned by `/deriva-ml:generate-descriptions`:
+
+- **Intended use** and what the data is **not for**.
+- **Collection:** who acquired it, how, where, over what period, and the
+  inclusion and exclusion criteria.
+- **Labels:** who labeled, under what instructions, and how disagreements were
+  settled.
+- **Known limitations:** skews and gaps.
+- **Terms:** license, access, consent or ethics approval, sensitive data.
+
+Write "Not recorded" for anything unknown, so the gap stays visible.
 
 ## Validation
 
@@ -174,7 +196,8 @@ small-data runs, so full-scale compute isn't spent debugging plumbing.
 |---|---|---|---|
 | `cifar10_dev` | Role `Complete`, Content `Labeled` + `CIFAR_10`, Origin `Subsample` (auto-applied by `subsample`) | 500-image class-balanced CIFAR-10 subset for rapid pipeline validation and small-data runs | `Image` members only — 500 images, exactly 50 per class across all 10 classes, drawn from `cifar10_complete` @ `1.0.0` by stratified sampling on the class label |
 
-*(A split design would list several rows here — e.g. `cifar10_train` / `cifar10_test`
+*(This subsample is a derived dataset, so the design has no Dataset card section;
+its description points to `cifar10_complete`'s card. A split design would list several rows here — e.g. `cifar10_train` / `cifar10_test`
 with Role `Training` / `Testing`, Origin `Split_Partition`, and Members noting the
 disjoint per-class partition of the parent. This subsample produces just one.)*
 
