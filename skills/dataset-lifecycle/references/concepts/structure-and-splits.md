@@ -134,7 +134,7 @@ For the full parameter reference, MCP tool examples, and Python API, see `workfl
 | "Quick dev subset" of an existing Training dataset | `subsample(training_rid, exe, size=400, dataset_types=["Training", "Labeled"])` | Caller propagates role and content tags; `Subsample` origin tag is auto-added |
 | Pre-existing labeled / unlabeled split, want a smaller mirror for debugging | Call `subsample` once per child of the existing Split | Each call produces an independent subsample; the source/subsample relationship lives in execution provenance, not in a `Dataset_Dataset` hierarchy |
 
-There is intentionally **no `subsample_split` primitive** that parallel-subsamples each child of an existing Split and returns a mirror Split hierarchy — `subsample` is the more fundamental operation; composing it across the children of a Split is a few lines of caller code. (Documented as an explicit non-goal in the deriva-ml `2026-06-01-split-partition-tag-and-subsample-design` spec.)
+There is intentionally **no `subsample_split` primitive** that parallel-subsamples each child of an existing Split and returns a mirror Split hierarchy — `subsample` is the more fundamental operation; composing it across the children of a Split is a few lines of caller code. (A deliberate decision, recorded in [deriva-ml ADR-0017](https://github.com/informatics-isi-edu/deriva-ml/blob/main/docs/adr/0017-splits-and-subsamples.md).)
 
 ### Key parameters
 

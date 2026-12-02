@@ -8,7 +8,7 @@ description: Characterization & validation roadmap, the ADR-0003 dev/release ver
 
 ## Characterization & validation (roadmap, not yet implemented)
 
-> **Status:** The four operations below — `characterize_dataset`, `compare_datasets`, `validate_split`, `validate_subsample` — are **specified but not yet implemented** in deriva-ml as of v1.42.0. The validation layer is a follow-up PR to the v1.42.0 `Split_Partition` + `subsample` work; the design is sketched in [deriva-ml spec `2026-06-01-split-partition-tag-and-subsample-design.md` §10](https://github.com/informatics-isi-edu/deriva-ml/blob/main/docs/superpowers/specs/2026-06-01-split-partition-tag-and-subsample-design.md).
+> **Status:** The four operations below — `characterize_dataset`, `compare_datasets`, `validate_split`, `validate_subsample` — are **planned but not yet implemented** in deriva-ml as of v1.42.0. The validation layer is a follow-up PR to the v1.42.0 `Split_Partition` + `subsample` work; [deriva-ml ADR-0017](https://github.com/informatics-isi-edu/deriva-ml/blob/main/docs/adr/0017-splits-and-subsamples.md) lists them as open follow-ups, with no design yet beyond a task reference.
 >
 > Until those land, the validation that *does* exist is `split_dataset`'s built-in write-time disjointness assertion (for `partition_by="element"`) and the `is_dirty()` / `release_diff()` / `compare_versions()` drift-detection methods documented above. This section will be filled in when the upstream APIs ship; do not pre-emptively use names like `characterize_dataset(...)` in scripts until then.
 
